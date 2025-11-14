@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Open MyApp</title>
+</head>
+<body>
+<p>Opening the app…</p>
+
+<script>
+  // Get query parameters
+  const params = new URLSearchParams(window.location.search);
+  const itemId = params.get("itemId"); // secure parameter
+
+  // Detect platform
+  const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+  if (/android/i.test(userAgent)) {
+    // Open Android app or fallback to Play Store
+    window.location.href = `myapp://item/${itemId}`;
+    setTimeout(() => {
+      window.location.href = "https://play.google.com/store/apps/details?id=com.your.app";
+    }, 2000);
+  } else if (/iPhone|iPad|iPod/i.test(userAgent)) {
+    // Open iOS app or fallback to App Store
+    window.location.href = `myapp://item/${itemId}`;
+    setTimeout(() => {
+      window.location.href = "https://apps.apple.com/app/id123456789";
+    }, 2000);
+  } else {
+    // Open web page fallback
+    window.location.href = `https://yourwebsite.com/item/${itemId}`;
+  }
+</script>
+</body>
+</html>
